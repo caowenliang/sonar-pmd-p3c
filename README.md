@@ -44,7 +44,7 @@ Sonar-PMD is a plugin that provides coding rules from [PMD](https://pmd.github.i
 
 > Note: the columns 2.0–3.2.x are the upstream sonar-pmd release history. The last column describes this adapted branch, whose parameters differ from the upstream 3.2.x line.
 
-PMD Plugin|2.0|2.1|2.2|2.3|2.4.1|2.5|2.6|3.0.0|3.1.x|3.2.x|3.2.2-sq26 (this branch)
+PMD Plugin|2.0|2.1|2.2|2.3|2.4.1|2.5|2.6|3.0.0|3.1.x|3.2.x|3.2.2-sq26
 -------|---|---|---|---|---|---|---|---|---|---|---
 PMD|4.3|4.3|5.1.1|5.2.1|5.3.1|5.4.0|5.4.2|5.4.2|6.9.0|6.10.0|6.55.0
 Max. supported Java Version | |  |  |  |  | 1.7 | 1.8 | 1.8 | 11 | | 17 (up to 20)
