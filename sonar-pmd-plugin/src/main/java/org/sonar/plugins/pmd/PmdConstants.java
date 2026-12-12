@@ -19,6 +19,9 @@
  */
 package org.sonar.plugins.pmd;
 
+import java.util.Arrays;
+import java.util.List;
+
 /**
  * Common configuration parameters for the Sonar-PMD plugin.
  */
@@ -40,13 +43,27 @@ public final class PmdConstants {
 
     /**
      * Default value for property {@link #JAVA_SOURCE_VERSION}.
+     * Modern SonarQube/SonarJava defaults to 17; PMD 6.55 supports up to Java 20.
      */
-    public static final String JAVA_SOURCE_VERSION_DEFAULT_VALUE = "1.6";
+    public static final String JAVA_SOURCE_VERSION_DEFAULT_VALUE = "17";
 
     /**
      * The Java Language key.
      */
     public static final String LANGUAGE_KEY = "java";
+
+    /**
+     * Bundled rule definition files for the main-code repository (classic PMD rules + Alibaba P3C).
+     */
+    public static final List<String> MAIN_XML_RESOURCES = Arrays.asList(
+            "/org/sonar/plugins/pmd/rules.xml",
+            "/org/sonar/plugins/pmd/rules-p3c.xml");
+
+    /**
+     * Bundled rule definition files for the test-code repository.
+     */
+    public static final List<String> TEST_XML_RESOURCES = Arrays.asList(
+            "/org/sonar/plugins/pmd/rules-unit-tests.xml");
 
     private PmdConstants() {
     }

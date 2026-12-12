@@ -42,7 +42,7 @@ import org.sonar.api.batch.fs.internal.DefaultInputFile;
 import org.sonar.api.batch.fs.internal.TestInputFileBuilder;
 import org.sonar.api.batch.rule.ActiveRules;
 import org.sonar.api.config.internal.MapSettings;
-import org.sonar.plugins.java.api.JavaResourceLocator;
+
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
@@ -61,13 +61,13 @@ class PmdExecutorTest {
     private final ActiveRules activeRules = mock(ActiveRules.class);
     private final PmdConfiguration pmdConfiguration = mock(PmdConfiguration.class);
     private final PmdTemplate pmdTemplate = mock(PmdTemplate.class);
-    private final JavaResourceLocator javaResourceLocator = mock(JavaResourceLocator.class);
+    private final ClasspathProvider classpathProvider = mock(ClasspathProvider.class);
     private final MapSettings settings = new MapSettings();
     private final PmdExecutor realPmdExecutor = new PmdExecutor(
             fileSystem,
             activeRules,
             pmdConfiguration,
-            javaResourceLocator,
+            classpathProvider,
             settings.asConfig()
     );
 
@@ -136,7 +136,7 @@ class PmdExecutorTest {
     @Test
     void should_build_project_classloader_from_javaresourcelocator() throws Exception {
         File file = new File("x");
-        when(javaResourceLocator.classpath()).thenReturn(ImmutableList.of(file));
+        when(classpathProvider.classpath()).thenReturn(ImmutableList.of(file));
         pmdExecutor.execute();
         ArgumentCaptor<URLClassLoader> classLoaderArgument = ArgumentCaptor.forClass(URLClassLoader.class);
         verify(pmdExecutor).createPmdTemplate(classLoaderArgument.capture());
@@ -149,7 +149,7 @@ class PmdExecutorTest {
     void invalid_classpath_element() {
         File invalidFile = mock(File.class);
         when(invalidFile.toURI()).thenReturn(URI.create("x://xxx"));
-        when(javaResourceLocator.classpath()).thenReturn(ImmutableList.of(invalidFile));
+        when(classpathProvider.classpath()).thenReturn(ImmutableList.of(invalidFile));
 
         final Throwable thrown = catchThrowable(() -> pmdExecutor.execute());
 

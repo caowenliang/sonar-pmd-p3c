@@ -55,6 +55,15 @@ public class PmdTemplate {
         versions.put("1.10", "10");
         versions.put("11", "11");
         versions.put("1.11", "11");
+        versions.put("12", "12");
+        versions.put("13", "13");
+        versions.put("14", "14");
+        versions.put("15", "15");
+        versions.put("16", "16");
+        versions.put("17", "17");
+        versions.put("18", "18");
+        versions.put("19", "19");
+        versions.put("20", "20");
 
         return versions;
     }

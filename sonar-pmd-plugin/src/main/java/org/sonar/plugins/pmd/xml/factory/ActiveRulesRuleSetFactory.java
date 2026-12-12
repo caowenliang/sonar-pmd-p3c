@@ -54,13 +54,28 @@ public class ActiveRulesRuleSetFactory implements RuleSetFactory {
         ruleset.setDescription(String.format("Sonar Profile: %s", repositoryKey));
         for (ActiveRule rule : rules) {
             String configKey = rule.internalKey();
-            PmdRule pmdRule = new PmdRule(configKey, PmdLevelUtils.toLevel(RulePriority.valueOfString(rule.severity())));
+            PmdRule pmdRule = new PmdRule(configKey, PmdLevelUtils.toLevel(toPriority(rule.severity())));
             addRuleProperties(rule, pmdRule);
             ruleset.addRule(pmdRule);
 
             pmdRule.processXpath(rule.internalKey());
         }
         return ruleset;
+    }
+
+    /**
+     * {@code RulePriority.valueOfString(String)} was removed from the plugin API.
+     * ActiveRule severity values are the enum names (INFO/MINOR/MAJOR/CRITICAL/BLOCKER).
+     */
+    private static RulePriority toPriority(String severity) {
+        if (severity == null) {
+            return null;
+        }
+        try {
+            return RulePriority.valueOf(severity);
+        } catch (IllegalArgumentException e) {
+            return RulePriority.MAJOR;
+        }
     }
 
     private void addRuleProperties(org.sonar.api.batch.rule.ActiveRule activeRule, PmdRule pmdRule) {
