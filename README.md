@@ -2,7 +2,7 @@
 
 添加对阿里p3c的支持
 
-## 适配 SonarQube 26.12（本分支）
+## 适配 SonarQube 26.11 / 26.12（本分支）
 
 原始项目面向 SonarQube 7.7 / Java 8，已经过时会无法在新版 SonarQube 上加载。本分支完成了以下适配，已验证兼容 `sonarqube-26.11.0.134175-community` 与 `sonarqube-26.12.0.136340-community`（按较低版本 API 编译，一份 jar 通吃两者）：
 
@@ -35,7 +35,7 @@ cp sonar-pmd-plugin/target/sonar-pmd-plugin-3.2.2-sq26.jar $SONARQUBE_HOME/exten
 
 构建环境要求：JDK 17+（本项目用 JDK 17 编译，Maven 3.8+）。
 
-sonarQube版本 7.7+（适配后支持 26.12）
+sonarQube版本 7.7+（适配后支持 26.11 / 26.12）
 
 # SonarQube PMD Plugin [![Maven Central](https://maven-badges.herokuapp.com/maven-central/org.sonarsource.pmd/sonar-pmd-plugin/badge.svg)](https://maven-badges.herokuapp.com/maven-central/org.sonarsource.pmd/sonar-pmd-plugin) [![Build Status](https://api.travis-ci.org/jensgerdes/sonar-pmd.svg?branch=master)](https://travis-ci.org/jensgerdes/sonar-pmd) [![SonarStatus](https://sonarcloud.io/api/project_badges/measure?project=org.sonarsource.pmd%3Asonar-pmd-plugin&metric=alert_status)](https://sonarcloud.io/dashboard?id=org.sonarsource.pmd%3Asonar-pmd-plugin) [![SonarStatus](https://sonarcloud.io/api/project_badges/measure?project=org.sonarsource.pmd%3Asonar-pmd-plugin&metric=coverage)](https://sonarcloud.io/dashboard?id=org.sonarsource.pmd%3Asonar-pmd-plugin)
 Sonar-PMD is a plugin that provides coding rules from [PMD](https://pmd.github.io/).
@@ -53,15 +53,24 @@ A majority of the PMD rules have been rewritten in the Java plugin. Rewritten ru
 In the quality profile, select the "PMD" built-in profile for your java project (it is intentionally NOT the language default - SonarJava's "Sonar way" holds that slot), then run an analysis.
 Set the sonar.java.source property to tell PMD which version of Java your source code complies to. The default value is 17 in this adaptation. 
 
-Possible values: 
+Possible values:
 - 1.4
-- 1.5 or 5 
-- 1.6 or 6 
-- 1.7 or 7 
+- 1.5 or 5
+- 1.6 or 6
+- 1.7 or 7
 - 1.8 or 8
 - 9
 - 10
 - 11
+- 12
+- 13
+- 14
+- 15
+- 16
+- 17 (default)
+- 18
+- 19
+- 20
 
 ## Rules on test
 PMD tool provides some rules that can check the code of JUnit tests. Please note that these rules (and only these rules) will be applied only on the test files of your project.
