@@ -55,6 +55,25 @@ public class PmdTemplate {
         versions.put("1.10", "10");
         versions.put("11", "11");
         versions.put("1.11", "11");
+        versions.put("12", "12");
+        versions.put("13", "13");
+        versions.put("14", "14");
+        versions.put("15", "15");
+        versions.put("16", "16");
+        versions.put("17", "17");
+        versions.put("18", "18");
+        versions.put("19", "19");
+        versions.put("20", "20");
+        // Java 21+ sources are analysed with PMD 6.55's highest grammar (Java 20).
+        // PMD 6.x only registers language versions up to 20 (p3c-pmd 2.1.x is tied
+        // to the PMD 6 API), so a direct "21".."25" would make getVersion() return
+        // null and abort the analysis. Falling back to 20 keeps scans working while
+        // SonarJava on the server still covers newer language syntax.
+        versions.put("21", "20");
+        versions.put("22", "20");
+        versions.put("23", "20");
+        versions.put("24", "20");
+        versions.put("25", "20");
 
         return versions;
     }

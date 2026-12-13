@@ -21,8 +21,7 @@ package org.sonar.plugins.pmd;
 
 import org.sonar.api.Plugin;
 import org.sonar.api.config.PropertyDefinition;
-import org.sonar.plugins.pmd.profile.PmdProfileExporter;
-import org.sonar.plugins.pmd.profile.PmdProfileImporter;
+import org.sonar.plugins.pmd.profile.PmdBuiltInProfileDefinition;
 import org.sonar.plugins.pmd.rule.PmdRulesDefinition;
 import org.sonar.plugins.pmd.rule.PmdUnitTestsRulesDefinition;
 
@@ -42,11 +41,11 @@ public class PmdPlugin implements Plugin {
 
                 PmdSensor.class,
                 PmdConfiguration.class,
+                DefaultClasspathProvider.class,
                 PmdExecutor.class,
                 PmdRulesDefinition.class,
                 PmdUnitTestsRulesDefinition.class,
-                PmdProfileExporter.class,
-                PmdProfileImporter.class,
+                PmdBuiltInProfileDefinition.class,
                 PmdViolationRecorder.class
         );
     }

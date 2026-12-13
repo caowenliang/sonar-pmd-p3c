@@ -1,0 +1,56 @@
+name: Build Plugin JAR
+
+# 触发时机：
+#   - push 到 master / 打 v* 标签      -> 构建 + 归档 jar（标签额外发 Release）
+#   - 针对 master 的 PR               -> 仅构建验证，不归档
+#   - 手动在 Actions 页面点击 Run      -> 构建 + 归档 jar
+on:
+  push:
+    branches: [ master ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ master ]
+  workflow_dispatch:
+
+# release 步骤需要写权限；构建/归档只需读，给 job 顶层 contents: write 即可
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Build with Maven (compile + tests + package)
+        run: mvn -B clean package
+
+      - name: Verify JAR & print manifest
+        run: |
+          JAR=$(find sonar-pmd-plugin/target -maxdepth 1 -name 'sonar-pmd-plugin-*.jar' ! -name 'original-*' | head -1)
+          echo "JAR=$JAR"
+          test -n "$JAR"
+          unzip -p "$JAR" META-INF/MANIFEST.MF | sed -n '1,20p'
+
+      - name: Upload JAR artifact (push / tag / manual only)
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sonar-pmd-plugin
+          path: sonar-pmd-plugin/target/sonar-pmd-plugin-*.jar
+          if-no-files-found: error
+
+      - name: Publish GitHub Release (tag only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: sonar-pmd-plugin/target/sonar-pmd-plugin-*.jar
+          generate_release_notes: true

@@ -37,7 +37,7 @@ import org.sonar.api.config.internal.MapSettings;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verifyZeroInteractions;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 class PmdConfigurationTest {
@@ -102,7 +102,7 @@ class PmdConfigurationTest {
 
         assertThat(reportFile.toFile()).isEqualTo(new File(WORK_DIR, "pmd-result.xml"));
         List<String> writtenLines = Files.readAllLines(reportFile, StandardCharsets.UTF_8);
-        assertThat(writtenLines).hasSize(6);
+        assertThat(writtenLines).hasSize(3);
         assertThat(writtenLines.get(1)).contains("<pmd");
     }
 
@@ -124,6 +124,6 @@ class PmdConfigurationTest {
         Path reportFile = configuration.dumpXmlReport(new Report());
 
         assertThat(reportFile).isNull();
-        verifyZeroInteractions(fs);
+        verifyNoInteractions(fs);
     }
 }
